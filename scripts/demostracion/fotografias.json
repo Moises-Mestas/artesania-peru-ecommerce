@@ -1,0 +1,167 @@
+[
+  {
+    "file": "01.jpg",
+    "title": "Peruvian Vase",
+    "source": "https://commons.wikimedia.org/wiki/File:Peruvian_Vase.jpg",
+    "author": "Housing Works Thrift Shops from New York, NY, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Peruvian_Vase.jpg/960px-Peruvian_Vase.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "a20f86a798e6d4de8c5390d074db87dabab45c11f282a77d7acc4322af90223d"
+  },
+  {
+    "file": "02.jpg",
+    "title": "Cerámica de Chulucanas",
+    "source": "https://commons.wikimedia.org/wiki/File:Cer%C3%A1mica_de_Chulucanas.jpg",
+    "author": "Jorgeluishp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Cer%C3%A1mica_de_Chulucanas.jpg/960px-Cer%C3%A1mica_de_Chulucanas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "0c12d16dc7dda6b2580f1c705a209874c6ed909f319b85c80277b4f2bca1987d"
+  },
+  {
+    "file": "03.jpg",
+    "title": "PE0107CE",
+    "source": "https://commons.wikimedia.org/wiki/File:PE0107CE.jpg",
+    "author": "BklynDakar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/PE0107CE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceResized": false,
+    "sha256": "b6c63f181abdaa0005e3a8a8a69d87348d51f656133baed7ea347a7a0296e576"
+  },
+  {
+    "file": "04.jpg",
+    "title": "Toritos de Pukara en color natural",
+    "source": "https://commons.wikimedia.org/wiki/File:Toritos_de_Pukara_en_color_natural.jpg",
+    "author": "Abelchristian111",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Toritos_de_Pukara_en_color_natural.jpg/960px-Toritos_de_Pukara_en_color_natural.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "c5053d8d8042909508ed78e62e06b35812574108327aea22df10385ffe569347"
+  },
+  {
+    "file": "05.jpg",
+    "title": "Toritos de Pukara multicolores",
+    "source": "https://commons.wikimedia.org/wiki/File:Toritos_de_Pukara_multicolores.jpg",
+    "author": "Abelchristian111",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Toritos_de_Pukara_multicolores.jpg/960px-Toritos_de_Pukara_multicolores.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "3fe8263c53a342ab15d052ecba3008eb09f42c2966de01752c920aa7904345b1"
+  },
+  {
+    "file": "06.jpg",
+    "title": "Beaker (Nasca)",
+    "source": "https://www.metmuseum.org/art/collection/search/313303",
+    "author": "The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "image": "https://images.metmuseum.org/CRDImages/ao/web-large/1979.206.1110_b.jpg",
+    "sourceResized": true,
+    "sha256": "389f4ae08dd1703f55c7f12f1cb8512bc96ec22169429fd3487f4154c051a916"
+  },
+  {
+    "file": "07.jpg",
+    "title": "Darkbrownchullo",
+    "source": "https://commons.wikimedia.org/wiki/File:Darkbrownchullo.jpg",
+    "author": "Nazareth Berlanga",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Darkbrownchullo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceResized": false,
+    "sha256": "22e87998e2f863bbc2d6a1c2d47a8c8ce26f6d92428a32a3344d9ffc93bd3068"
+  },
+  {
+    "file": "08.jpg",
+    "title": "Greenmustardorangbluechullo",
+    "source": "https://commons.wikimedia.org/wiki/File:Greenmustardorangbluechullo.jpg",
+    "author": "Nazareth Berlanga",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Greenmustardorangbluechullo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceResized": false,
+    "sha256": "da01f48214e34401ee9aac38150e80693dca7c890f6100fb30fe296da909b044"
+  },
+  {
+    "file": "09.jpg",
+    "title": "Woman's Mantle (lliclla) MET DT3832rev",
+    "source": "https://commons.wikimedia.org/wiki/File:Woman%27s_Mantle_(lliclla)_MET_DT3832rev.jpg",
+    "author": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Woman%27s_Mantle_%28lliclla%29_MET_DT3832rev.jpg/960px-Woman%27s_Mantle_%28lliclla%29_MET_DT3832rev.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "93e0130e6555962e43f4adf65ee929a888c7aec68efdeb0cd8e5209b20acd095"
+  },
+  {
+    "file": "10.jpg",
+    "title": "Woman's wedding mantle (lliclla) with interlace and tocapu design MET DP265667",
+    "source": "https://commons.wikimedia.org/wiki/File:Woman%27s_wedding_mantle_(lliclla)_with_interlace_and_tocapu_design_MET_DP265667.jpg",
+    "author": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Woman%27s_wedding_mantle_%28lliclla%29_with_interlace_and_tocapu_design_MET_DP265667.jpg/960px-Woman%27s_wedding_mantle_%28lliclla%29_with_interlace_and_tocapu_design_MET_DP265667.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "eeb1b34d4e075db4ae86cad2d1f6d645e156ddc842600dc469c362a3055e21a0"
+  },
+  {
+    "file": "11.jpg",
+    "title": "Mate burilado",
+    "source": "https://commons.wikimedia.org/wiki/File:Mate_burilado.jpg",
+    "author": "Guillermo Carlos Gómez",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Mate_burilado.jpg/960px-Mate_burilado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "04dcdf0808534aa91e4a7d35518b5193f324bea828035c6256a6b02f2c3dfdd9"
+  },
+  {
+    "file": "12.jpg",
+    "title": "Cuy burilado en mate 2",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuy_burilado_en_mate_2.jpg",
+    "author": "Jorge Gobbi from Buenos Aires, Argentina",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Cuy_burilado_en_mate_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "sourceResized": false,
+    "sha256": "8182dee36f2afa5bd9df11bff0db580e7f052a15f9c084eeb95120049de4d92a"
+  },
+  {
+    "file": "13.jpg",
+    "title": "Belen calabaza Peru lou",
+    "source": "https://commons.wikimedia.org/wiki/File:Belen_calabaza_Peru_lou.jpg",
+    "author": "Lourdes Cardenal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Belen_calabaza_Peru_lou.jpg/960px-Belen_calabaza_Peru_lou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "8c5138d790b7c84fa7a39bd6481420dbcf158f7c22a2bc6539a25be434f96a77"
+  },
+  {
+    "file": "14.jpg",
+    "title": "Artesanías de la región de Ayacucho",
+    "source": "https://commons.wikimedia.org/wiki/File:Artesan%C3%ADas_de_la_regi%C3%B3n_de_Ayacucho.jpg",
+    "author": "Josué Pariona",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Artesan%C3%ADas_de_la_regi%C3%B3n_de_Ayacucho.jpg/960px-Artesan%C3%ADas_de_la_regi%C3%B3n_de_Ayacucho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "546d7e9687de3c9f1f29c51a05829b99c1afa4ffcbfcfb31395b0a625ad53d57"
+  },
+  {
+    "file": "15.jpg",
+    "title": "Retablo Maximiano Ochante Nativity scene",
+    "source": "https://commons.wikimedia.org/wiki/File:Retablo_Maximiano_Ochante_Nativity_scene.jpg",
+    "author": "Wikiwal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Retablo_Maximiano_Ochante_Nativity_scene.jpg/960px-Retablo_Maximiano_Ochante_Nativity_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sourceResized": true,
+    "sha256": "6cc43f7151e091ba602afb542a5ca2a21215643e70ef257ed14c6d42ade5c385"
+  }
+]

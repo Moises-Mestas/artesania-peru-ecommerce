@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #f9f5ee;
+    --foreground: #30251e;
+    --card: #fffdfa;
+    --card-foreground: #30251e;
+    --popover: #fffdfa;
+    --popover-foreground: #30251e;
+    --primary: #853e2a;
+    --primary-foreground: #fffaf2;
+    --secondary: #f0e5d7;
+    --secondary-foreground: #4a342a;
+    --muted: #f3ebe0;
+    --muted-foreground: #64554a;
+    --accent: #f0e5d7;
+    --accent-foreground: #542d20;
+    --destructive: #a92c28;
+    --destructive-foreground: #a92c28;
+    --border: #ded1c2;
+    --input: #a28e7d;
+    --ring: #853e2a;
+    --chart-1: #853e2a;
+    --chart-2: #526747;
+    --chart-3: #775034;
+    --chart-4: #a86321;
+    --chart-5: #76516d;
+    --radius: 0.75rem;
+    --sidebar: #f2e8db;
+    --sidebar-foreground: #30251e;
+    --sidebar-primary: #853e2a;
+    --sidebar-primary-foreground: #fffaf2;
+    --sidebar-accent: #e7d6c4;
+    --sidebar-accent-foreground: #542d20;
+    --sidebar-border: #ded1c2;
+    --sidebar-ring: #853e2a;
+}
+
+.dark {
+    --background: #241c18;
+    --foreground: #fbf0e6;
+    --card: #30251f;
+    --card-foreground: #fbf0e6;
+    --popover: #352923;
+    --popover-foreground: #fbf0e6;
+    --primary: #efad91;
+    --primary-foreground: #382118;
+    --secondary: #46352d;
+    --secondary-foreground: #fbf0e6;
+    --muted: #40312a;
+    --muted-foreground: #d2beae;
+    --accent: #47342b;
+    --accent-foreground: #fff1e5;
+    --destructive: #9c352e;
+    --destructive-foreground: #ffb2a6;
+    --border: #5f4b40;
+    --input: #a38979;
+    --ring: #efad91;
+    --chart-1: #efad91;
+    --chart-2: #b5c896;
+    --chart-3: #edbb8b;
+    --chart-4: #f4c47b;
+    --chart-5: #ceafd1;
+    --sidebar: #2c221d;
+    --sidebar-foreground: #fbf0e6;
+    --sidebar-primary: #efad91;
+    --sidebar-primary-foreground: #382118;
+    --sidebar-accent: #47342b;
+    --sidebar-accent-foreground: #fff1e5;
+    --sidebar-border: #5f4b40;
+    --sidebar-ring: #efad91;
+}
+
+.panel-table {
+    scrollbar-color: var(--input) transparent;
+}
+
+.panel-table thead {
+    background: var(--muted);
+}
+
+.panel-table tbody tr:hover {
+    background: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+
+.chart-grid {
+    background-image: linear-gradient(to top, var(--border) 1px, transparent 1px);
+    background-size: 100% 25%;
+}
+
+.chart-projection {
+    background-color: var(--chart-2);
+    background-image: repeating-linear-gradient(135deg, #ffffff55 0 1px, transparent 1px 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-layout *, .sidebar-layout *::before, .sidebar-layout *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}

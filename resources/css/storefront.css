@@ -1,0 +1,204 @@
+.storefront {
+    --shop-paper: #fcf8f0;
+    --shop-surface: #fffdf8;
+    --shop-panel: #f1e6d5;
+    --shop-ink: #35241c;
+    --shop-muted: #685447;
+    --shop-accent: #8c412c;
+    --shop-accent-hover: #71321f;
+    --shop-line: #deceba;
+    --shop-control: #9f8572;
+    --shop-radius: 0.85rem;
+    --destructive-foreground: #9b3024;
+    background: var(--shop-paper);
+    color: var(--shop-ink);
+    color-scheme: light;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+}
+
+.shop-wrap {
+    width: min(100% - 2rem, 80rem);
+    margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+    .shop-wrap {
+        width: min(100% - 4rem, 80rem);
+    }
+}
+
+.shop-serif {
+    font-family: Georgia, Cambria, 'Times New Roman', serif;
+    letter-spacing: -0.035em;
+}
+
+.shop-surface {
+    border: 1px solid var(--shop-line);
+    border-radius: var(--shop-radius);
+    background: var(--shop-surface);
+}
+
+.shop-hero {
+    isolation: isolate;
+    position: relative;
+    background: #eee1cd;
+}
+
+.shop-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, #91634716 0 1px, transparent 1px 11px);
+    mask-image: linear-gradient(110deg, transparent 28%, #000 100%);
+    content: '';
+    pointer-events: none;
+}
+
+.shop-card-frame {
+    border-radius: var(--shop-radius);
+    background: var(--shop-surface);
+    box-shadow: 0 0 0 1px var(--shop-line);
+}
+
+.shop-summary {
+    border: 1px solid var(--shop-line);
+    border-radius: var(--shop-radius);
+    background: var(--shop-panel);
+}
+
+@media (min-width: 64rem) {
+    aside.shop-summary {
+        position: sticky;
+        top: 1.25rem;
+    }
+}
+
+.shop-muted {
+    color: var(--shop-muted);
+}
+.shop-panel {
+    background: var(--shop-panel);
+}
+.shop-line {
+    border-color: var(--shop-line);
+}
+
+.shop-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: var(--shop-accent);
+    color: #fffaf0;
+    padding: 0.55rem 1.05rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+    transition:
+        background-color 160ms,
+        color 160ms,
+        border-color 160ms;
+}
+
+.shop-btn:hover {
+    background: var(--shop-accent-hover);
+}
+
+.shop-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.shop-btn-secondary {
+    border-color: var(--shop-control);
+    background: transparent;
+    color: var(--shop-ink);
+}
+
+.shop-btn-secondary:hover {
+    border-color: var(--shop-accent);
+    background: var(--shop-panel);
+}
+
+.shop-input {
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+    border: 1px solid var(--shop-control);
+    border-radius: 0.5rem;
+    background: var(--shop-surface);
+    color: var(--shop-ink);
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+}
+
+.storefront :is(a, button, input, select, summary):focus-visible {
+    outline: 2px solid var(--shop-accent);
+    outline-offset: 3px;
+}
+
+.storefront [aria-invalid='true'] {
+    border-color: #ad3022;
+}
+
+.storefront a[aria-current='page'] {
+    color: var(--shop-accent);
+    text-decoration: underline;
+}
+
+.shop-link {
+    text-underline-offset: 0.3em;
+    transition: color 160ms;
+}
+
+.shop-link:hover {
+    color: var(--shop-accent);
+    text-decoration: underline;
+}
+
+.shop-announcement .shop-link:hover {
+    color: #fffaf0;
+}
+
+.storefront .shop-announcement :focus-visible {
+    outline-color: #fffaf0;
+}
+
+.shop-hero-media {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--shop-panel);
+}
+
+.shop-hero-media::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 70%, #30160e19);
+    content: '';
+    pointer-events: none;
+}
+
+.shop-media > img {
+    transition: transform 280ms ease-out;
+}
+
+.shop-card:hover .shop-media > img {
+    transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storefront *,
+    .storefront *::before,
+    .storefront *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .shop-card:hover .shop-media > img {
+        transform: none;
+    }
+}
