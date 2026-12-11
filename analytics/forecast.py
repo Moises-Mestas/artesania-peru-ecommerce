@@ -23,7 +23,7 @@ MODELS = ("weekly_naive", "ridge", "random_forest")
 
 
 def features(day, previous):
-    angle = 2 * math.pi * day.dayofweek / 7
+    angle = 2 * math.pi * day.day_of_week / 7
     return [
         math.sin(angle), math.cos(angle), day.toordinal(),
         *(previous[-lag] for lag in LAGS),

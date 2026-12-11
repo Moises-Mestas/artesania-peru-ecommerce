@@ -1,0 +1,19 @@
+[Unit]
+Description=Programador de tareas de Artesanía Perú
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=artesania
+Group=artesania
+WorkingDirectory=/srv/artesania/app
+ExecStart=/usr/bin/php artisan schedule:work --no-interaction
+Restart=always
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -33,6 +33,10 @@ class ManagePayments
     {
         abort_unless($this->gateway->ready(), 503, 'El pago de prueba aún no está habilitado.');
 
+        if ($data['method'] === 'yape' && ! $this->gateway->yapeEnabled()) {
+            throw ValidationException::withMessages(['method' => 'Yape aún no está habilitado para las pruebas.']);
+        }
+
         [$attempt, $send] = DB::transaction(function () use ($order, $data): array {
             $current = Order::query()->lockForUpdate()->findOrFail($order->id);
             $existing = $current->payments()->where('client_key', $data['client_key'])->first();

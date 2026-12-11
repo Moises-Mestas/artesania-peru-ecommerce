@@ -15,6 +15,7 @@ export default function Pay({
     amount,
     expiresAt,
     publicKey,
+    yapeEnabled,
     challenge,
     canSimulate,
 }: {
@@ -22,6 +23,7 @@ export default function Pay({
     amount: number;
     expiresAt: string;
     publicKey: string | null;
+    yapeEnabled: boolean;
     challenge: string | null;
     canSimulate?: boolean;
 }) {
@@ -187,6 +189,7 @@ export default function Pay({
                         </p>
                         <MercadoPagoForm
                             publicKey={publicKey}
+                            yapeEnabled={yapeEnabled}
                             amount={amount}
                             submit={submit}
                         />

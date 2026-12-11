@@ -27,6 +27,37 @@ class MercadoPagoSandbox
         return (string) config('services.mercadopago.public_key');
     }
 
+    public function yapeEnabled(): bool
+    {
+        return config('services.mercadopago.yape') === true;
+    }
+
+    /** @return array{card: bool, yape: bool} */
+    public function availableMethods(): array
+    {
+        $response = $this->send('GET', '/v1/payment_methods');
+        $methods = $response->json();
+
+        if (! $response->successful() || ! is_array($methods) || ! array_is_list($methods)) {
+            throw $this->unavailable();
+        }
+
+        $available = ['card' => false, 'yape' => false];
+        foreach ($methods as $method) {
+            if (! is_array($method) || ($method['status'] ?? null) !== 'active') {
+                continue;
+            }
+
+            if (($method['id'] ?? null) === 'yape') {
+                $available['yape'] = true;
+            } elseif (in_array($method['payment_type_id'] ?? null, ['credit_card', 'debit_card'], true)) {
+                $available['card'] = true;
+            }
+        }
+
+        return $available;
+    }
+
     public function sellerId(): string
     {
         return (string) config('services.mercadopago.seller_id');

@@ -24,7 +24,7 @@ class ForecastTest(unittest.TestCase):
 
     def test_weekly_pattern_compares_models_on_disjoint_chronological_windows(self):
         dates = pd.date_range("2026-05-01", periods=180, freq="D")
-        values = [date.dayofweek + 1 for date in dates]
+        values = [date.day_of_week + 1 for date in dates]
         selected, scores, windows, final_window = evaluate_models(dates, values)
         self.assertEqual(selected, "weekly_naive")
         self.assertEqual([score["name"] for score in scores], list(MODELS))

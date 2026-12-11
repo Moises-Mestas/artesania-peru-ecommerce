@@ -37,6 +37,7 @@ class PaymentController
             'amount' => $order->total,
             'expiresAt' => $order->expires_at,
             'publicKey' => $payments->canPay($order, $latest) ? $gateway->publicKey() : null,
+            'yapeEnabled' => $gateway->yapeEnabled(),
             'challenge' => $challenge,
             'canSimulate' => LocalDemo::active() && $payments->orderAcceptsPayment($order, $latest),
         ]);

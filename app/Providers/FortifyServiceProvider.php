@@ -7,8 +7,12 @@ namespace App\Providers;
 use App\Actions\Fortify\CreateNewUser;
 /* @end-chisel-registration */
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -34,7 +38,30 @@ class FortifyServiceProvider extends ServiceProvider
     {
         $this->configureActions();
         $this->configureViews();
+        $this->configureMail();
         $this->configureRateLimiting();
+    }
+
+    private function configureMail(): void
+    {
+        VerifyEmail::toMailUsing(fn (User $user, string $url): MailMessage => (new MailMessage)
+            ->subject('Verifica tu correo electrónico')
+            ->markdown('mail.transaccional')
+            ->greeting('Confirma tu correo electrónico')
+            ->line('Gracias por registrarte. Verifica tu dirección para completar la configuración de tu cuenta.')
+            ->action('Verificar correo', $url)
+            ->line('Si no abriste una cuenta, puedes ignorar este mensaje.'));
+
+        ResetPassword::toMailUsing(fn (User $user, #[\SensitiveParameter] string $token): MailMessage => (new MailMessage)
+            ->subject('Restablece tu contraseña')
+            ->markdown('mail.transaccional')
+            ->greeting('Restablece tu contraseña')
+            ->line('Recibimos una solicitud para restablecer la contraseña de tu cuenta.')
+            ->action('Crear una contraseña nueva', route('password.reset', [
+                'token' => $token, 'email' => $user->getEmailForPasswordReset(),
+            ]))
+            ->line('El enlace vence en '.config('auth.passwords.'.config('auth.defaults.passwords').'.expire').' minutos.')
+            ->line('Si no solicitaste este cambio, puedes ignorar el mensaje.'));
     }
 
     /**

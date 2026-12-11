@@ -249,8 +249,15 @@ function Yape({ publicKey, submit }: Pick<Props, 'publicKey' | 'submit'>) {
     );
 }
 
-export function MercadoPagoForm(props: Props) {
+export function MercadoPagoForm({
+    yapeEnabled,
+    ...props
+}: Props & { yapeEnabled: boolean }) {
     const [method, setMethod] = useState<'card' | 'yape'>('card');
+
+    if (!yapeEnabled) {
+        return <Cards {...props} />;
+    }
 
     return (
         <div className="space-y-5">

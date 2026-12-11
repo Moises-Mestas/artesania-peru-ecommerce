@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Catalog\ServeStoredImage;
 use App\Models\BusinessSetting;
+use App\Support\StorefrontSeo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -83,9 +84,13 @@ class BusinessController
     {
         $business = BusinessSetting::current();
 
-        return Inertia::render('shop/business', ['about' => $business->about, 'policies' => $business->only([
+        $response = Inertia::render('shop/business', ['about' => $business->about, 'policies' => $business->only([
             'purchase_policy', 'returns_policy', 'privacy_policy',
         ])]);
+
+        return StorefrontSeo::page($response, $business->name,
+            filled($business->about) ? $business->about : 'Conoce nuestra tienda de artesanía peruana y sus políticas de compra.',
+            route('shop.business.about', absolute: false), $business->storefront()['logo_url']);
     }
 
     public function logo(): StreamedResponse

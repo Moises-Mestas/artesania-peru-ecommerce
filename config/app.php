@@ -3,6 +3,7 @@
 return [
 
     'demo' => env('ARTESANIA_DEMO', false),
+    'index_storefront' => env('APP_INDEX_STOREFRONT', false),
 
     /*
     |--------------------------------------------------------------------------

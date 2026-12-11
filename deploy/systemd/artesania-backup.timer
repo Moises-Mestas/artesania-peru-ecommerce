@@ -1,0 +1,10 @@
+[Unit]
+Description=Respaldo diario de Artesanía Perú
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 America/Lima
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

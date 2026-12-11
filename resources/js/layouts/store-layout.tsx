@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { Search, ShoppingBag } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { dashboard, home, login } from '@/routes';
@@ -10,16 +10,94 @@ import { about } from '@/routes/shop/business';
 import { index as cart } from '@/routes/shop/cart';
 import { index as favorites } from '@/routes/shop/favorites';
 
+type StorefrontSeo = {
+    title: string;
+    description: string;
+    canonical: string;
+    image: string | null;
+    indexable: boolean;
+    structuredData: Record<string, unknown> | null;
+};
+
 export default function StoreLayout({ children }: PropsWithChildren) {
     const {
-        props: { auth, business },
+        props: { auth, business, seo },
         url,
-    } = usePage();
+    } = usePage<{ seo?: StorefrontSeo }>();
     const [path, query] = url.split('?');
     const selection = new URLSearchParams(query).get('selection');
 
     return (
         <div className="storefront flex flex-col">
+            <Head>
+                <meta
+                    head-key="robots"
+                    name="robots"
+                    content={
+                        seo?.indexable ? 'index, follow' : 'noindex, follow'
+                    }
+                />
+                {seo && (
+                    <meta
+                        head-key="description"
+                        name="description"
+                        content={seo.description}
+                    />
+                )}
+                {seo && (
+                    <link
+                        head-key="canonical"
+                        rel="canonical"
+                        href={seo.canonical}
+                    />
+                )}
+                {seo && (
+                    <meta
+                        head-key="og-title"
+                        property="og:title"
+                        content={seo.title}
+                    />
+                )}
+                {seo && (
+                    <meta
+                        head-key="og-description"
+                        property="og:description"
+                        content={seo.description}
+                    />
+                )}
+                {seo && (
+                    <meta
+                        head-key="og-url"
+                        property="og:url"
+                        content={seo.canonical}
+                    />
+                )}
+                {seo && (
+                    <meta
+                        head-key="og-locale"
+                        property="og:locale"
+                        content="es_PE"
+                    />
+                )}
+                {seo?.image && (
+                    <meta
+                        head-key="og-image"
+                        property="og:image"
+                        content={seo.image}
+                    />
+                )}
+                {seo?.structuredData && (
+                    <script
+                        head-key="structured-data"
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                            __html: JSON.stringify(
+                                seo.structuredData,
+                            ).replaceAll('<', '\\u003c'),
+                        }}
+                    />
+                )}
+            </Head>
             <header className="shop-line border-b">
                 <div className="shop-wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 md:py-3.5">
                     <Link

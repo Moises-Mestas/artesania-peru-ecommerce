@@ -1,0 +1,20 @@
+[Unit]
+Description=Cola de trabajo y correo de Artesanía Perú
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=artesania
+Group=artesania
+WorkingDirectory=/srv/artesania/app
+ExecStart=/usr/bin/php artisan queue:work database --queue=mail,default --sleep=3 --tries=3 --timeout=45 --memory=256 --max-time=3600 --no-interaction
+Restart=always
+RestartSec=5
+TimeoutStopSec=60
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

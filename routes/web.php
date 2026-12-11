@@ -15,6 +15,7 @@ use App\Http\Controllers\CustomerAccountsController;
 use App\Http\Controllers\MercadoPagoWebhookController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\SearchIndexController;
 use App\Http\Controllers\StorefrontController;
 use App\Support\LocalDemo;
 use Illuminate\Http\RedirectResponse;
@@ -25,6 +26,8 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 Route::get('/', [StorefrontController::class, 'home'])->name('home');
+Route::get('robots.txt', [SearchIndexController::class, 'robots'])->name('search.robots');
+Route::get('sitemap.xml', [SearchIndexController::class, 'sitemap'])->name('search.sitemap');
 Route::get('demostracion/creditos', function (): Response {
     abort_unless(LocalDemo::active(), 404);
     $photos = json_decode(File::get(base_path('scripts/demostracion/fotografias.json')), true, flags: JSON_THROW_ON_ERROR);

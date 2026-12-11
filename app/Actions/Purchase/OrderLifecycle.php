@@ -4,6 +4,7 @@ namespace App\Actions\Purchase;
 
 use App\Actions\Inventory\ManageStock;
 use App\Enums\OrderStatus;
+use App\Jobs\SendOrderStatusEmail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShoppingCart;
@@ -129,6 +130,7 @@ class OrderLifecycle
     {
         $order->status = $status;
         $order->save();
-        $order->events()->create(['status' => $status->value]);
+        $event = $order->events()->create(['status' => $status->value]);
+        SendOrderStatusEmail::dispatch($event->id);
     }
 }

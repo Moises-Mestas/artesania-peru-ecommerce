@@ -38,7 +38,22 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title data-inertia="">{{ isset($seo) ? $seo['title'].' - '.config('app.name') : config('app.name') }}</title>
+            <meta name="robots" content="{{ ($seo['indexable'] ?? false) ? 'index, follow' : 'noindex, follow' }}" data-inertia="robots">
+            @isset($seo)
+                <meta name="description" content="{{ $seo['description'] }}" data-inertia="description">
+                <link rel="canonical" href="{{ $seo['canonical'] }}" data-inertia="canonical">
+                <meta property="og:title" content="{{ $seo['title'] }}" data-inertia="og-title">
+                <meta property="og:description" content="{{ $seo['description'] }}" data-inertia="og-description">
+                <meta property="og:url" content="{{ $seo['canonical'] }}" data-inertia="og-url">
+                <meta property="og:locale" content="es_PE" data-inertia="og-locale">
+                @if ($seo['image'])
+                    <meta property="og:image" content="{{ $seo['image'] }}" data-inertia="og-image">
+                @endif
+                @if ($seo['structuredData'])
+                    <script type="application/ld+json" data-inertia="structured-data">{!! \Illuminate\Support\Js::encode($seo['structuredData']) !!}</script>
+                @endif
+            @endisset
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

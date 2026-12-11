@@ -26,18 +26,16 @@ class TrainPredictiveAnalysis
         $published = false;
         $model = null;
         try {
-            $workspace = base_path('_local/analitica');
-            $python = $this->checkedPath($workspace.'/venv/Scripts/python.exe');
+            $python = $this->checkedPath((string) config('predictive.python'));
             $script = $this->checkedPath(base_path('analytics/forecast.py'));
-            $modelRoot = $source === 'demo' ? base_path('_local/demostracion/analitica') : $workspace.'/real';
+            $modelRoot = PHP_OS_FAMILY === 'Windows'
+                ? base_path($source === 'demo' ? '_local/demostracion/analitica' : '_local/analitica/real')
+                : storage_path('app/predictive/'.$source);
             $tmp = $this->directory($modelRoot.'/tmp');
             $models = $this->directory($modelRoot.'/models');
             $profile = $this->directory($modelRoot.'/profile');
-            $roaming = $this->directory($profile.'/AppData/Roaming');
-            $local = $this->directory($profile.'/AppData/Local');
-
-            if (! is_file($python)) {
-                throw new RuntimeException('Ejecuta scripts/Preparar-Analitica.ps1 para preparar Python portátil.');
+            if (! is_file($python) || ! is_executable($python)) {
+                throw new RuntimeException('Prepara el entorno virtual de Python según el README y comprueba PREDICTIVE_PYTHON.');
             }
 
             $id = (string) Str::uuid();
@@ -48,18 +46,24 @@ class TrainPredictiveAnalysis
             $dataset = $this->dataset->export();
             File::put($input, json_encode($dataset, JSON_THROW_ON_ERROR));
 
-            $windows = (string) getenv('SystemRoot');
             $environment = array_fill_keys(array_keys(getenv() + $_SERVER + $_ENV), false);
             $environment = array_replace($environment, [
-                'SystemRoot' => $windows, 'windir' => $windows,
-                'PATH' => dirname($python).PATH_SEPARATOR.$windows.'/System32',
+                'PATH' => dirname($python),
                 'TEMP' => $tmp, 'TMP' => $tmp, 'TMPDIR' => $tmp,
-                'HOME' => $profile, 'USERPROFILE' => $profile,
-                'HOMEDRIVE' => substr($profile, 0, 2), 'HOMEPATH' => substr($profile, 2),
-                'APPDATA' => $roaming, 'LOCALAPPDATA' => $local,
+                'HOME' => $profile, 'XDG_CACHE_HOME' => $profile.'/cache',
                 'OPENBLAS_NUM_THREADS' => '1', 'OMP_NUM_THREADS' => '1',
                 'MKL_NUM_THREADS' => '1', 'NUMEXPR_NUM_THREADS' => '1',
             ]);
+            if (PHP_OS_FAMILY === 'Windows') {
+                $windows = (string) getenv('SystemRoot');
+                $environment = array_replace($environment, [
+                    'SystemRoot' => $windows, 'windir' => $windows,
+                    'PATH' => dirname($python).PATH_SEPARATOR.$windows.'/System32',
+                    'USERPROFILE' => $profile, 'HOMEDRIVE' => substr($profile, 0, 2), 'HOMEPATH' => substr($profile, 2),
+                    'APPDATA' => $this->directory($profile.'/AppData/Roaming'),
+                    'LOCALAPPDATA' => $this->directory($profile.'/AppData/Local'),
+                ]);
+            }
             (new Process([$python, '-I', '-B', $script, '--input', $input, '--output', $output, '--models', $model],
                 $tmp, $environment, timeout: 900))->mustRun();
 
@@ -122,6 +126,14 @@ class TrainPredictiveAnalysis
 
     private function checkedPath(string $path): string
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            if (! str_starts_with($path, '/')) {
+                throw new RuntimeException('La analítica requiere rutas absolutas.');
+            }
+
+            return $path;
+        }
+
         $root = 'D:/VACACIONES2027/ARTESANIA_ECOMMERCE';
         $path = str_replace('\\', '/', $path);
         if (! str_starts_with(strtolower($path), strtolower($root).'/')

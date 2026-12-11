@@ -37,6 +37,7 @@ return [
 
     'mercadopago' => [
         'sandbox' => env('MP_SANDBOX_ENABLED', false),
+        'yape' => env('MP_SANDBOX_YAPE_ENABLED', false),
         'public_key' => env('MP_SANDBOX_PUBLIC_KEY'),
         'access_token' => env('MP_SANDBOX_ACCESS_TOKEN'),
         'seller_id' => env('MP_SANDBOX_SELLER_ID'),

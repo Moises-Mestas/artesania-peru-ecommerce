@@ -12,6 +12,7 @@ use App\Models\InventoryItem;
 use App\Models\Product;
 use App\Models\ProductPhoto;
 use App\Models\ProductVariant;
+use App\Support\StorefrontSeo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class StorefrontController
     {
         $products = $this->products();
 
-        return Inertia::render('welcome', [
+        $response = Inertia::render('welcome', [
             'publications' => CommercialPublication::query()->visible()->orderBy('position')->orderBy('id')
                 ->get()->map(fn (CommercialPublication $publication): array => [
                     ...$publication->only(['id', 'title', 'description', 'link_url', 'image_alt']),
@@ -42,6 +43,10 @@ class StorefrontController
             'offers' => (clone $products)->whereNotNull('products.promotional_price')->latest('products.id')->limit(4)->get()->map($this->summary(...)),
             'recent' => $products->latest('products.id')->limit(4)->get()->map($this->summary(...)),
         ]);
+
+        return StorefrontSeo::page($response, 'Artesanía peruana',
+            'Descubre piezas artesanales peruanas, novedades y ofertas de nuestra tienda.',
+            route('home', absolute: false), '/editorial/icono-tienda.png');
     }
 
     public function catalog(Request $request): Response
@@ -89,11 +94,17 @@ class StorefrontController
             $products->where('products.featured', true);
         }
 
-        return Inertia::render('shop/catalog', [
-            'products' => $products->latest('products.id')->paginate(12)->withQueryString()->through($this->summary(...)),
+        $page = $products->latest('products.id')->paginate(12)->withQueryString()->through($this->summary(...));
+        $response = Inertia::render('shop/catalog', [
+            'products' => $page,
             'categories' => $this->categories()->get(),
             'filters' => $filters,
         ]);
+
+        return StorefrontSeo::page($response, 'Catálogo de artesanías',
+            'Explora el catálogo de artesanías peruanas y encuentra piezas por categoría, precio y disponibilidad.',
+            route('shop.catalog', $page->currentPage() > 1 ? ['page' => $page->currentPage()] : [], absolute: false),
+            index: ! collect($filters)->contains(fn (mixed $value): bool => filled($value)) && $page->currentPage() <= $page->lastPage());
     }
 
     public function show(Request $request, Product $product): Response
@@ -102,8 +113,12 @@ class StorefrontController
 
         $product->load(['category:id,name', 'photos', 'variants', 'inventoryItems']);
         $stock = $product->inventoryItems->keyBy('variant_id');
-
-        return Inertia::render('shop/product', [
+        $available = $product->inventoryItems->sum(fn (InventoryItem $item): int => $item->available());
+        $path = route('shop.products.show', $product, absolute: false);
+        $photo = $product->photos->first();
+        $image = $photo === null ? null : $this->photoUrl($product, $photo);
+        $description = filled($product->description) ? $product->description : 'Conoce '.$product->name.' en nuestra tienda de artesanía peruana.';
+        $response = Inertia::render('shop/product', [
             'favorite' => $request->user()?->role === UserRole::Customer
                 && $request->user()->favorites()->where('products.id', $product->id)->exists(),
             'related' => $this->products()->where('products.category_id', $product->category_id)
@@ -111,12 +126,28 @@ class StorefrontController
             'product' => [
                 ...$product->only(['id', 'name', 'sku', 'description', 'price', 'promotional_price', 'category_id']),
                 'category' => $product->category?->name,
-                'available' => $product->inventoryItems->sum(fn (InventoryItem $item): int => $item->available()),
+                'available' => $available,
                 'photos' => $product->photos->map(fn (ProductPhoto $photo): string => $this->photoUrl($product, $photo)),
                 'variants' => $product->variants->map(fn (ProductVariant $variant): array => [
                     ...$variant->only(['id', 'size', 'color', 'material', 'finish']),
                     'available' => $stock->get($variant->id)?->available() ?? 0,
                 ]),
+            ],
+        ]);
+
+        return StorefrontSeo::page($response, $product->name, $description, $path, $image, structuredData: [
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $product->name,
+            'sku' => $product->sku,
+            'description' => StorefrontSeo::description($description),
+            ...($image !== null ? ['image' => StorefrontSeo::url($image)] : []),
+            'offers' => [
+                '@type' => 'Offer',
+                'url' => StorefrontSeo::url($path),
+                'priceCurrency' => 'PEN',
+                'price' => $product->promotional_price ?? $product->price,
+                'availability' => $available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
             ],
         ]);
     }

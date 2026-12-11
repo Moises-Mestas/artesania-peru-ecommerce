@@ -40,7 +40,7 @@ class PaymentTest extends TestCase
         Http::preventStrayRequests();
         config()->set('services.mercadopago', [
             'sandbox' => true, 'access_token' => 'test-access-stub', 'public_key' => 'test-public-stub',
-            'seller_id' => '12345', 'webhook_secret' => 'test-signing-secret',
+            'seller_id' => '12345', 'webhook_secret' => 'test-signing-secret', 'yape' => true,
         ]);
     }
 
@@ -309,6 +309,21 @@ class PaymentTest extends TestCase
         $this->post(route('customer.payments.simulate', $order), ['outcome' => 'approve', 'client_key' => Str::uuid()->toString()])->assertNotFound();
         $this->get(route('demo.credits'))->assertNotFound();
         $this->postJson(route('customer.payments.store', $order), $this->card())->assertServiceUnavailable();
+        $this->assertDatabaseCount('payment_attempts', 0);
+        Http::assertNothingSent();
+    }
+
+    public function test_yape_can_be_disabled_without_creating_a_payment_attempt(): void
+    {
+        [$customer, $order] = $this->order();
+        config()->set('services.mercadopago.yape', false);
+        Http::fake();
+
+        $this->actingAs($customer)->get(route('customer.payments.show', $order))
+            ->assertInertia(fn (Assert $page) => $page->where('yapeEnabled', false)->where('publicKey', 'test-public-stub'));
+        $this->postJson(route('customer.payments.store', $order), array_replace($this->card(), [
+            'method' => 'yape', 'type' => 'debit_card', 'yape_phone' => '111111111',
+        ]))->assertUnprocessable()->assertJsonValidationErrors('method');
         $this->assertDatabaseCount('payment_attempts', 0);
         Http::assertNothingSent();
     }

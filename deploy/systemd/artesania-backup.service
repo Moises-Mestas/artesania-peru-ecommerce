@@ -1,0 +1,15 @@
+[Unit]
+Description=Respaldo de PostgreSQL y medios de Artesanía Perú
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=artesania
+Group=artesania
+WorkingDirectory=/srv/artesania/app
+EnvironmentFile=/srv/artesania/private/backup.env
+ExecStart=/usr/bin/python3 -I -B deploy/backup.py create --media /srv/artesania/shared/storage/app/private --output /srv/artesania/backups
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

@@ -1,0 +1,28 @@
+{$ARTESANIA_WWW:www.tienda.example.invalid} {
+	redir https://{$ARTESANIA_DOMAIN:tienda.example.invalid}{uri} 308
+}
+
+{$ARTESANIA_DOMAIN:tienda.example.invalid} {
+	root * /srv/artesania/app/public
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=300"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+	}
+
+	@private path /.env* /.git* /storage/*
+	respond @private 404
+
+	@buildAssets {
+		path /build/assets/*
+		file
+	}
+	header @buildAssets Cache-Control "public, max-age=31536000, immutable"
+
+	php_fastcgi unix//run/php/artesania.sock {
+		resolve_root_symlink
+	}
+	file_server
+}
